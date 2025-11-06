@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melodías Anime - Sistema de Estadísticas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📊</div>
+                <h1>Sistema de Estadísticas</h1>
+            </div>
+            <div class="header-stats">
+                <div class="stat">
+                    <span class="stat-number" id="totalStats">0</span>
+                    <span class="stat-label">Estadísticas</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="totalChanges">0</span>
+                    <span class="stat-label">Cambios</span>
+                </div>
+            </div>
+        </div>
+        <p class="subtitle">Controla y personaliza las estadísticas de tus melodías favoritas de anime</p>
+    </header>
+
+    <main class="container">
+        <!-- Panel de selección de melodía -->
+        <section class="selection-panel">
+            <h2 class="panel-title">🎵 Selecciona una Melodía</h2>
+            <div class="melody-selector">
+                <div class="selector-controls">
+                    <button class="selector-btn prev-btn" id="prevMelody">◀</button>
+                    <div class="current-melody" id="currentMelodyDisplay">
+                        <div class="melody-cover"></div>
+                        <div class="melody-info">
+                            <h3 id="currentMelodyName">Guren no Yumiya</h3>
+                            <p id="currentMelodyAnime">Attack on Titan • Opening</p>
+                        </div>
+                    </div>
+                    <button class="selector-btn next-btn" id="nextMelody">▶</button>
+                </div>
+                <div class="melody-indicators">
+                    <span class="indicator active" data-index="0"></span>
+                    <span class="indicator" data-index="1"></span>
+                    <span class="indicator" data-index="2"></span>
+                    <span class="indicator" data-index="3"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tarjeta principal de estadísticas -->
+        <section class="stats-card">
+            <div class="card-header">
+                <div class="header-content">
+                    <div class="melody-badge">
+                        <span class="badge-icon">🎼</span>
+                        <span class="badge-text" id="currentType">Opening</span>
+                    </div>
+                    <h2 class="card-title" id="statsTitle">Estadísticas de Melodía</h2>
+                    <div class="level-display">
+                        <span class="level-label">Nivel</span>
+                        <span class="level-value" id="currentLevel">1</span>
+                    </div>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="levelProgress"></div>
+                    <div class="progress-labels">
+                        <span>Nivel 1</span>
+                        <span id="nextLevel">Nivel 2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid" id="statsGrid">
+                <!-- Las estadísticas se generarán con JavaScript -->
+            </div>
+
+            <div class="card-footer">
+                <div class="summary-stats">
+                    <div class="summary-item">
+                        <span class="summary-label">Puntuación Total</span>
+                        <span class="summary-value" id="totalScore">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Promedio</span>
+                        <span class="summary-value" id="averageScore">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Clasificación</span>
+                        <span class="summary-value" id="rating">-</span>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="resetBtn">
+                        <span class="btn-icon">🔄</span>
+                        Reiniciar
+                    </button>
+                    <button class="btn btn-primary" id="saveBtn">
+                        <span class="btn-icon">💾</span>
+                        Guardar Cambios
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel de logros -->
+        <section class="achievements-panel">
+            <h2 class="panel-title">🏆 Logros Desbloqueados</h2>
+            <div class="achievements-grid" id="achievementsGrid">
+                <!-- Los logros se generarán con JavaScript -->
+            </div>
+        </section>
+
+        <!-- Panel de comparación -->
+        <section class="comparison-panel">
+            <h2 class="panel-title">📈 Comparación de Melodías</h2>
+            <div class="comparison-chart" id="comparisonChart">
+                <!-- El gráfico de comparación se generará con JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de confirmación -->
+    <div class="modal" id="saveModal">
+        <div class="modal-content">
+            <div class="modal-icon">✅</div>
+            <h3 class="modal-title">¡Cambios Guardados!</h3>
+            <p class="modal-text">Las estadísticas se han actualizado correctamente.</p>
+            <button class="btn btn-primary" id="closeModal">Aceptar</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2023 Melodías Anime - Sistema de Estadísticas Interactivo</p>
+            <div class="footer-info">
+                <span>Total de modificaciones: <strong id="totalModifications">0</strong></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
